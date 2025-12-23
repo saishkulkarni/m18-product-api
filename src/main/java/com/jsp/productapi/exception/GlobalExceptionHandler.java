@@ -23,4 +23,11 @@ public class GlobalExceptionHandler {
 		Map<String, Object> response = Map.of("error", e.getMessage());
 		return response;
 	}
+	
+	@ExceptionHandler(DataExistsException.class)
+	@ResponseStatus(HttpStatus.CONFLICT)
+	public Map<String, Object> handle(DataExistsException e) {
+		Map<String, Object> response = Map.of("error", e.getMessage());
+		return response;
+	}
 }
